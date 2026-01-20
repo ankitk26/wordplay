@@ -1,7 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Connections } from '@/components/games/connections'
+import { createFileRoute } from "@tanstack/react-router"
+import { Connections } from "@/components/games/connections"
 
-export const Route = createFileRoute('/connections')({
+export const Route = createFileRoute("/connections")({
   component: ConnectionsPage,
 })
 

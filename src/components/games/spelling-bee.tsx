@@ -1,105 +1,105 @@
-import { useState, useRef, useEffect } from 'react'
-import { Link } from '@tanstack/react-router'
-import { cn } from '@/lib/utils'
+import { useEffect, useRef, useState } from "react"
+import { Link } from "@tanstack/react-router"
+import { cn } from "@/lib/utils"
 
 // Sample puzzles: [centerLetter, outerLetters, validWords]
-const SAMPLE_PUZZLES: Array<[string, string[], string[]]> = [
+const SAMPLE_PUZZLES: Array<[string, Array<string>, Array<string>]> = [
   [
-    'E',
-    ['A', 'C', 'L', 'N', 'R', 'T'],
+    "E",
+    ["A", "C", "L", "N", "R", "T"],
     [
-      'CLEAR',
-      'CENTER',
-      'ELECT',
-      'LATER',
-      'REACT',
-      'TREAT',
-      'CLEAN',
-      'ALTER',
-      'RENTAL',
-      'CRANE',
-      'TRACE',
-      'LANCE',
-      'LEARN',
-      'LEANT',
+      "CLEAR",
+      "CENTER",
+      "ELECT",
+      "LATER",
+      "REACT",
+      "TREAT",
+      "CLEAN",
+      "ALTER",
+      "RENTAL",
+      "CRANE",
+      "TRACE",
+      "LANCE",
+      "LEARN",
+      "LEANT",
     ],
   ],
   [
-    'I',
-    ['A', 'M', 'N', 'O', 'P', 'S'],
+    "I",
+    ["A", "M", "N", "O", "P", "S"],
     [
-      'MAIN',
-      'PAIN',
-      'SPIN',
-      'MOAN',
-      'SOAP',
-      'SNAP',
-      'SPAM',
-      'NAPS',
-      'MANS',
-      'PANS',
-      'IONS',
-      'AMINO',
-      'PIANO',
-      'SIMIAN',
+      "MAIN",
+      "PAIN",
+      "SPIN",
+      "MOAN",
+      "SOAP",
+      "SNAP",
+      "SPAM",
+      "NAPS",
+      "MANS",
+      "PANS",
+      "IONS",
+      "AMINO",
+      "PIANO",
+      "SIMIAN",
     ],
   ],
   [
-    'O',
-    ['B', 'D', 'G', 'H', 'L', 'T'],
+    "O",
+    ["B", "D", "G", "H", "L", "T"],
     [
-      'BOLD',
-      'GOLD',
-      'HOLD',
-      'TOLD',
-      'BOTH',
-      'GOTH',
-      'LOOT',
-      'BOOT',
-      'HOOT',
-      'TOOL',
-      'BLOOD',
-      'BOOTH',
-      'TOOTH',
-      'HOOD',
+      "BOLD",
+      "GOLD",
+      "HOLD",
+      "TOLD",
+      "BOTH",
+      "GOTH",
+      "LOOT",
+      "BOOT",
+      "HOOT",
+      "TOOL",
+      "BLOOD",
+      "BOOTH",
+      "TOOTH",
+      "HOOD",
     ],
   ],
   [
-    'U',
-    ['C', 'F', 'H', 'M', 'P', 'R'],
+    "U",
+    ["C", "F", "H", "M", "P", "R"],
     [
-      'CHURCH',
-      'CRUSH',
-      'RUMP',
-      'HUMP',
-      'PUMP',
-      'CHUM',
-      'MUCH',
-      'URCH',
-      'HUMOR',
-      'CHUMP',
-      'CRUMP',
-      'HUMPH',
+      "CHURCH",
+      "CRUSH",
+      "RUMP",
+      "HUMP",
+      "PUMP",
+      "CHUM",
+      "MUCH",
+      "URCH",
+      "HUMOR",
+      "CHUMP",
+      "CRUMP",
+      "HUMPH",
     ],
   ],
   [
-    'A',
-    ['B', 'D', 'E', 'L', 'M', 'S'],
+    "A",
+    ["B", "D", "E", "L", "M", "S"],
     [
-      'BLAME',
-      'SABLE',
-      'AMBLE',
-      'BALM',
-      'LAMB',
-      'SLAM',
-      'DAME',
-      'MADE',
-      'BEAD',
-      'LEAD',
-      'MEAD',
-      'SALAD',
-      'MEDAL',
-      'BLADE',
+      "BLAME",
+      "SABLE",
+      "AMBLE",
+      "BALM",
+      "LAMB",
+      "SLAM",
+      "DAME",
+      "MADE",
+      "BEAD",
+      "LEAD",
+      "MEAD",
+      "SALAD",
+      "MEDAL",
+      "BLADE",
     ],
   ],
 ]
@@ -108,10 +108,10 @@ export function SpellingBee() {
   const [puzzleIndex, setPuzzleIndex] = useState(0)
   const currentPuzzle = SAMPLE_PUZZLES[puzzleIndex]
   const [centerLetter, outerLetters, validWords] = currentPuzzle
-  const [foundWords, setFoundWords] = useState<string[]>([])
-  const [currentWord, setCurrentWord] = useState('')
-  const [message, setMessage] = useState('')
-  const [messageType, setMessageType] = useState<'success' | 'error' | ''>('')
+  const [foundWords, setFoundWords] = useState<Array<string>>([])
+  const [currentWord, setCurrentWord] = useState("")
+  const [message, setMessage] = useState("")
+  const [messageType, setMessageType] = useState<"success" | "error" | "">("")
   const [score, setScore] = useState(0)
   const [displayScore, setDisplayScore] = useState(0)
   const [shuffledOuter, setShuffledOuter] = useState(outerLetters)
@@ -129,8 +129,8 @@ export function SpellingBee() {
   useEffect(() => {
     if (message) {
       const timer = setTimeout(() => {
-        setMessage('')
-        setMessageType('')
+        setMessage("")
+        setMessageType("")
       }, 2000)
       return () => clearTimeout(timer)
     }
@@ -149,43 +149,45 @@ export function SpellingBee() {
     const word = currentWord.toUpperCase()
 
     if (word.length < 4) {
-      setMessage('Too short')
-      setMessageType('error')
+      setMessage("Too short")
+      setMessageType("error")
       return
     }
 
     // Check if word contains invalid letters
     const allValidLetters = [centerLetter, ...outerLetters]
     const invalidLetters = word
-      .split('')
+      .split("")
       .filter((letter) => !allValidLetters.includes(letter))
     if (invalidLetters.length > 0) {
       setMessage(
-        `Invalid letter${invalidLetters.length > 1 ? 's' : ''}: ${invalidLetters.join(', ')}`,
+        `Invalid letter${
+          invalidLetters.length > 1 ? "s" : ""
+        }: ${invalidLetters.join(", ")}`,
       )
-      setMessageType('error')
+      setMessageType("error")
       return
     }
 
     if (!word.includes(centerLetter)) {
-      setMessage('Missing center letter')
-      setMessageType('error')
+      setMessage("Missing center letter")
+      setMessageType("error")
       return
     }
 
     if (foundWords.includes(word)) {
-      setMessage('Already found')
-      setMessageType('error')
+      setMessage("Already found")
+      setMessageType("error")
       return
     }
 
     if (!validWords.includes(word)) {
-      setMessage('Not in word list')
-      setMessageType('error')
+      setMessage("Not in word list")
+      setMessageType("error")
       return
     }
 
-    const isPangram = new Set(word.split('')).size === 7
+    const isPangram = new Set(word.split("")).size === 7
     const wordScore = isPangram
       ? word.length + 7
       : word.length === 4
@@ -227,12 +229,12 @@ export function SpellingBee() {
     }
 
     animationRef.current = requestAnimationFrame(animate)
-    setCurrentWord('')
+    setCurrentWord("")
     if (isPangram) {
-      setMessage('Pangram!')
-      setMessageType('success')
+      setMessage("Pangram!")
+      setMessageType("success")
     } else {
-      setMessage('')
+      setMessage("")
     }
   }
 
@@ -243,12 +245,12 @@ export function SpellingBee() {
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return
 
-    if (e.key === 'Enter') {
+    if (e.key === "Enter") {
       e.preventDefault()
       if (currentWord.length >= 4) {
         handleEnter()
       }
-    } else if (e.key === 'Backspace' || e.key === 'Delete') {
+    } else if (e.key === "Backspace" || e.key === "Delete") {
       e.preventDefault()
       handleDelete()
     } else if (e.key.length === 1 && /[A-Za-z]/.test(e.key)) {
@@ -262,7 +264,7 @@ export function SpellingBee() {
 
   const getRank = () => {
     const maxScore = validWords.reduce((acc, word) => {
-      const isPangram = new Set(word.split('')).size === 7
+      const isPangram = new Set(word.split("")).size === 7
       return (
         acc +
         (isPangram ? word.length + 7 : word.length === 4 ? 1 : word.length)
@@ -270,26 +272,26 @@ export function SpellingBee() {
     }, 0)
     const percentage = (score / maxScore) * 100
 
-    if (percentage >= 100) return 'Queen Bee'
-    if (percentage >= 70) return 'Genius'
-    if (percentage >= 50) return 'Amazing'
-    if (percentage >= 40) return 'Great'
-    if (percentage >= 25) return 'Nice'
-    if (percentage >= 15) return 'Solid'
-    if (percentage >= 8) return 'Good'
-    if (percentage >= 5) return 'Moving Up'
-    if (percentage >= 2) return 'Good Start'
-    return 'Beginner'
+    if (percentage >= 100) return "Queen Bee"
+    if (percentage >= 70) return "Genius"
+    if (percentage >= 50) return "Amazing"
+    if (percentage >= 40) return "Great"
+    if (percentage >= 25) return "Nice"
+    if (percentage >= 15) return "Solid"
+    if (percentage >= 8) return "Good"
+    if (percentage >= 5) return "Moving Up"
+    if (percentage >= 2) return "Good Start"
+    return "Beginner"
   }
 
   const handleNewGame = () => {
     const newIndex = (puzzleIndex + 1) % SAMPLE_PUZZLES.length
     setPuzzleIndex(newIndex)
     setFoundWords([])
-    setCurrentWord('')
+    setCurrentWord("")
     setScore(0)
     setDisplayScore(0)
-    setMessage('')
+    setMessage("")
     setShuffledOuter(SAMPLE_PUZZLES[newIndex][1])
   }
 
@@ -359,7 +361,7 @@ export function SpellingBee() {
             <div className="text-center min-h-12 flex flex-col items-center justify-center">
               <div className="text-2xl sm:text-3xl font-bold tracking-wide min-h-8 flex items-center justify-center gap-0.5">
                 {currentWord.length > 0 ? (
-                  currentWord.split('').map((letter, i) => {
+                  currentWord.split("").map((letter, i) => {
                     const allValidLetters = [centerLetter, ...outerLetters]
                     const isValid = allValidLetters.includes(letter)
 
@@ -368,10 +370,10 @@ export function SpellingBee() {
                         key={`${letter}-${i}`}
                         className={
                           letter === centerLetter
-                            ? 'text-primary'
+                            ? "text-primary"
                             : isValid
-                              ? 'text-foreground'
-                              : 'text-muted-foreground'
+                              ? "text-foreground"
+                              : "text-muted-foreground"
                         }
                       >
                         {letter}
@@ -392,10 +394,10 @@ export function SpellingBee() {
               {message && (
                 <div
                   className={cn(
-                    'text-sm mt-2 font-medium transition-opacity duration-200',
-                    messageType === 'success'
-                      ? 'text-emerald-500'
-                      : 'text-muted-foreground',
+                    "text-sm mt-2 font-medium transition-opacity duration-200",
+                    messageType === "success"
+                      ? "text-emerald-500"
+                      : "text-muted-foreground",
                   )}
                 >
                   {message}
@@ -409,13 +411,13 @@ export function SpellingBee() {
               <button
                 onClick={() => handleLetterClick(centerLetter)}
                 className={cn(
-                  'absolute inset-0 m-auto z-10',
-                  'size-14 sm:size-16 rounded-full',
-                  'bg-primary text-primary-foreground',
-                  'text-xl sm:text-2xl font-bold',
-                  'flex items-center justify-center',
-                  'transition-all duration-150 hover:scale-105 active:scale-95',
-                  'shadow-lg shadow-primary/25',
+                  "absolute inset-0 m-auto z-10",
+                  "size-14 sm:size-16 rounded-full",
+                  "bg-primary text-primary-foreground",
+                  "text-xl sm:text-2xl font-bold",
+                  "flex items-center justify-center",
+                  "transition-all duration-150 hover:scale-105 active:scale-95",
+                  "shadow-lg shadow-primary/25",
                 )}
               >
                 {centerLetter}
@@ -433,13 +435,13 @@ export function SpellingBee() {
                     key={idx}
                     onClick={() => handleLetterClick(letter)}
                     className={cn(
-                      'absolute inset-0 m-auto',
-                      'size-12 sm:size-14 rounded-full',
-                      'bg-secondary text-secondary-foreground',
-                      'text-lg sm:text-xl font-bold',
-                      'flex items-center justify-center',
-                      'transition-all duration-150 hover:scale-105 active:scale-95',
-                      'hover:bg-secondary/80',
+                      "absolute inset-0 m-auto",
+                      "size-12 sm:size-14 rounded-full",
+                      "bg-secondary text-secondary-foreground",
+                      "text-lg sm:text-xl font-bold",
+                      "flex items-center justify-center",
+                      "transition-all duration-150 hover:scale-105 active:scale-95",
+                      "hover:bg-secondary/80",
                     )}
                     style={{
                       transform: `translate(${x}px, ${y}px)`,

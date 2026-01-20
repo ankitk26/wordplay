@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "correctness": "warn",
+    "suspicious": "warn",
+    "perf": "warn",
+    "style": "warn",
+    "pedantic": "warn",
+    "nursery": "warn"
+  },
+  "ignore": [
+    "node_modules",
+    "dist",
+    ".vite",
+    "routeTree.gen.ts"
+  ]
+}

@@ -1,51 +1,51 @@
-import { useState, useRef, useEffect } from 'react'
-import { Link } from '@tanstack/react-router'
-import { cn } from '@/lib/utils'
+import { useEffect, useRef, useState } from "react"
+import { Link } from "@tanstack/react-router"
+import { cn } from "@/lib/utils"
 
 // Sample puzzles: [category name, [4 words]]
-type Puzzle = [string, string[]][]
+type Puzzle = Array<[string, Array<string>]>
 
-const SAMPLE_PUZZLES: Puzzle[] = [
+const SAMPLE_PUZZLES: Array<Puzzle> = [
   [
-    ['Fruits', ['APPLE', 'BANANA', 'ORANGE', 'GRAPE']],
-    ['Vegetables', ['CARROT', 'BROCCOLI', 'TOMATO', 'POTATO']],
-    ['Animals', ['DOG', 'CAT', 'BIRD', 'FISH']],
-    ['Colors', ['RED', 'BLUE', 'GREEN', 'YELLOW']],
+    ["Fruits", ["APPLE", "BANANA", "ORANGE", "GRAPE"]],
+    ["Vegetables", ["CARROT", "BROCCOLI", "TOMATO", "POTATO"]],
+    ["Animals", ["DOG", "CAT", "BIRD", "FISH"]],
+    ["Colors", ["RED", "BLUE", "GREEN", "YELLOW"]],
   ],
   [
-    ['Planets', ['MARS', 'VENUS', 'EARTH', 'JUPITER']],
-    ['Oceans', ['PACIFIC', 'ATLANTIC', 'INDIAN', 'ARCTIC']],
-    ['Seasons', ['SPRING', 'SUMMER', 'FALL', 'WINTER']],
-    ['Directions', ['NORTH', 'SOUTH', 'EAST', 'WEST']],
+    ["Planets", ["MARS", "VENUS", "EARTH", "JUPITER"]],
+    ["Oceans", ["PACIFIC", "ATLANTIC", "INDIAN", "ARCTIC"]],
+    ["Seasons", ["SPRING", "SUMMER", "FALL", "WINTER"]],
+    ["Directions", ["NORTH", "SOUTH", "EAST", "WEST"]],
   ],
   [
-    ['Programming', ['PYTHON', 'JAVA', 'RUST', 'SWIFT']],
-    ['Browsers', ['CHROME', 'FIREFOX', 'SAFARI', 'EDGE']],
-    ['Social Media', ['TWITTER', 'FACEBOOK', 'INSTAGRAM', 'TIKTOK']],
-    ['Tech Giants', ['GOOGLE', 'APPLE', 'AMAZON', 'MICROSOFT']],
+    ["Programming", ["PYTHON", "JAVA", "RUST", "SWIFT"]],
+    ["Browsers", ["CHROME", "FIREFOX", "SAFARI", "EDGE"]],
+    ["Social Media", ["TWITTER", "FACEBOOK", "INSTAGRAM", "TIKTOK"]],
+    ["Tech Giants", ["GOOGLE", "APPLE", "AMAZON", "MICROSOFT"]],
   ],
   [
-    ['Instruments', ['PIANO', 'GUITAR', 'VIOLIN', 'DRUMS']],
-    ['Sports', ['SOCCER', 'TENNIS', 'GOLF', 'HOCKEY']],
-    ['Countries', ['FRANCE', 'ITALY', 'SPAIN', 'GERMANY']],
-    ['Capitals', ['PARIS', 'LONDON', 'TOKYO', 'BERLIN']],
+    ["Instruments", ["PIANO", "GUITAR", "VIOLIN", "DRUMS"]],
+    ["Sports", ["SOCCER", "TENNIS", "GOLF", "HOCKEY"]],
+    ["Countries", ["FRANCE", "ITALY", "SPAIN", "GERMANY"]],
+    ["Capitals", ["PARIS", "LONDON", "TOKYO", "BERLIN"]],
   ],
   [
-    ['Body Parts', ['HEAD', 'ARM', 'LEG', 'HAND']],
-    ['Subjects', ['MATH', 'SCIENCE', 'HISTORY', 'ENGLISH']],
-    ['Weather', ['RAIN', 'SNOW', 'SUN', 'WIND']],
-    ['Transport', ['CAR', 'BIKE', 'TRAIN', 'PLANE']],
+    ["Body Parts", ["HEAD", "ARM", "LEG", "HAND"]],
+    ["Subjects", ["MATH", "SCIENCE", "HISTORY", "ENGLISH"]],
+    ["Weather", ["RAIN", "SNOW", "SUN", "WIND"]],
+    ["Transport", ["CAR", "BIKE", "TRAIN", "PLANE"]],
   ],
 ]
 
 const CATEGORY_COLORS = [
-  { bg: 'bg-emerald-500', text: 'text-white' },
-  { bg: 'bg-violet-500', text: 'text-white' },
-  { bg: 'bg-sky-500', text: 'text-white' },
-  { bg: 'bg-rose-500', text: 'text-white' },
+  { bg: "bg-emerald-500", text: "text-white" },
+  { bg: "bg-violet-500", text: "text-white" },
+  { bg: "bg-sky-500", text: "text-white" },
+  { bg: "bg-rose-500", text: "text-white" },
 ]
 
-type SelectionState = 'unselected' | 'selected' | 'correct' | 'incorrect'
+type SelectionState = "unselected" | "selected" | "correct" | "incorrect"
 
 interface WordState {
   word: string
@@ -59,14 +59,14 @@ export function Connections() {
   const puzzle = SAMPLE_PUZZLES[puzzleIndex]
   const containerRef = useRef<HTMLDivElement>(null)
 
-  const [words, setWords] = useState<WordState[]>(() => {
-    const allWords: WordState[] = []
+  const [words, setWords] = useState<Array<WordState>>(() => {
+    const allWords: Array<WordState> = []
     puzzle.forEach(([category, categoryWords], groupIdx) => {
       categoryWords.forEach((word) => {
         allWords.push({
           word,
           category,
-          state: 'unselected',
+          state: "unselected",
           groupIndex: groupIdx,
         })
       })
@@ -74,10 +74,10 @@ export function Connections() {
     return allWords.sort(() => Math.random() - 0.5)
   })
 
-  const [selectedIndices, setSelectedIndices] = useState<number[]>([])
+  const [selectedIndices, setSelectedIndices] = useState<Array<number>>([])
   const [mistakes, setMistakes] = useState(0)
-  const [foundGroups, setFoundGroups] = useState<number[]>([])
-  const [message, setMessage] = useState('')
+  const [foundGroups, setFoundGroups] = useState<Array<number>>([])
+  const [message, setMessage] = useState("")
   const [isComplete, setIsComplete] = useState(false)
 
   useEffect(() => {
@@ -88,21 +88,21 @@ export function Connections() {
     if (isComplete) return
     const word = words[index]
 
-    if (word.state === 'correct') return
+    if (word.state === "correct") return
     if (foundGroups.includes(word.groupIndex)) return
 
     if (selectedIndices.includes(index)) {
       setSelectedIndices((prev) => prev.filter((i) => i !== index))
       setWords((prev) => {
         const newWords = [...prev]
-        newWords[index] = { ...newWords[index], state: 'unselected' }
+        newWords[index] = { ...newWords[index], state: "unselected" }
         return newWords
       })
     } else if (selectedIndices.length < 4) {
       setSelectedIndices((prev) => [...prev, index])
       setWords((prev) => {
         const newWords = [...prev]
-        newWords[index] = { ...newWords[index], state: 'selected' }
+        newWords[index] = { ...newWords[index], state: "selected" }
         return newWords
       })
     }
@@ -110,7 +110,7 @@ export function Connections() {
 
   const handleSubmit = () => {
     if (selectedIndices.length !== 4) {
-      setMessage('Select 4 words')
+      setMessage("Select 4 words")
       return
     }
 
@@ -125,13 +125,13 @@ export function Connections() {
       setWords((prev) => {
         const newWords = [...prev]
         selectedIndices.forEach((idx) => {
-          newWords[idx] = { ...newWords[idx], state: 'correct' }
+          newWords[idx] = { ...newWords[idx], state: "correct" }
         })
         return newWords
       })
 
       setSelectedIndices([])
-      setMessage('')
+      setMessage("")
 
       // Auto-win when only one group is left (3 groups found)
       if (newFoundGroups.length === 3) {
@@ -145,24 +145,24 @@ export function Connections() {
             const newWords = [...prev]
             prev.forEach((word, idx) => {
               if (word.groupIndex === remainingGroupIndex) {
-                newWords[idx] = { ...word, state: 'correct' }
+                newWords[idx] = { ...word, state: "correct" }
               }
             })
             return newWords
           })
         }
         setIsComplete(true)
-        setMessage('Perfect!')
+        setMessage("Perfect!")
       } else if (newFoundGroups.length === 4) {
         setIsComplete(true)
-        setMessage('Perfect!')
+        setMessage("Perfect!")
       }
     } else {
       setMistakes((prev) => prev + 1)
       setWords((prev) => {
         const newWords = [...prev]
         selectedIndices.forEach((idx) => {
-          newWords[idx] = { ...newWords[idx], state: 'incorrect' }
+          newWords[idx] = { ...newWords[idx], state: "incorrect" }
         })
         return newWords
       })
@@ -171,8 +171,8 @@ export function Connections() {
         setWords((prev) => {
           const newWords = [...prev]
           selectedIndices.forEach((idx) => {
-            if (newWords[idx].state === 'incorrect') {
-              newWords[idx] = { ...newWords[idx], state: 'unselected' }
+            if (newWords[idx].state === "incorrect") {
+              newWords[idx] = { ...newWords[idx], state: "unselected" }
             }
           })
           return newWords
@@ -180,10 +180,10 @@ export function Connections() {
         setSelectedIndices([])
       }, 800)
 
-      setMessage('Try again')
+      setMessage("Try again")
 
       if (mistakes >= 3) {
-        setMessage('Game Over')
+        setMessage("Game Over")
         setIsComplete(true)
       }
     }
@@ -194,8 +194,8 @@ export function Connections() {
     setWords((prev) => {
       const newWords = [...prev]
       prev.forEach((word, idx) => {
-        if (word.state === 'selected') {
-          newWords[idx] = { ...word, state: 'unselected' }
+        if (word.state === "selected") {
+          newWords[idx] = { ...word, state: "unselected" }
         }
       })
       return newWords
@@ -206,13 +206,13 @@ export function Connections() {
     const newIndex = (puzzleIndex + 1) % SAMPLE_PUZZLES.length
     setPuzzleIndex(newIndex)
     const newPuzzle = SAMPLE_PUZZLES[newIndex]
-    const allWords: WordState[] = []
+    const allWords: Array<WordState> = []
     newPuzzle.forEach(([category, categoryWords], groupIdx) => {
       categoryWords.forEach((word) => {
         allWords.push({
           word,
           category,
-          state: 'unselected',
+          state: "unselected",
           groupIndex: groupIdx,
         })
       })
@@ -221,7 +221,7 @@ export function Connections() {
     setSelectedIndices([])
     setMistakes(0)
     setFoundGroups([])
-    setMessage('')
+    setMessage("")
     setIsComplete(false)
   }
 
@@ -283,8 +283,8 @@ export function Connections() {
                 <div
                   key={i}
                   className={cn(
-                    'size-2.5 sm:size-3 rounded-full transition-colors',
-                    i < mistakes ? 'bg-rose-500' : 'bg-muted',
+                    "size-2.5 sm:size-3 rounded-full transition-colors",
+                    i < mistakes ? "bg-rose-500" : "bg-muted",
                   )}
                 />
               ))}
@@ -301,7 +301,7 @@ export function Connections() {
                   <div
                     key={groupIdx}
                     className={cn(
-                      'p-2 sm:p-3 rounded-lg sm:rounded-xl text-center',
+                      "p-2 sm:p-3 rounded-lg sm:rounded-xl text-center",
                       color.bg,
                       color.text,
                     )}
@@ -310,7 +310,7 @@ export function Connections() {
                       {category}
                     </div>
                     <div className="text-[10px] sm:text-xs opacity-90">
-                      {categoryWords.join(', ')}
+                      {categoryWords.join(", ")}
                     </div>
                   </div>
                 )
@@ -325,7 +325,7 @@ export function Connections() {
                 {remainingWords.map((wordState) => {
                   const originalIndex = words.findIndex((w) => w === wordState)
                   const isSelected = selectedIndices.includes(originalIndex)
-                  const isIncorrect = wordState.state === 'incorrect'
+                  const isIncorrect = wordState.state === "incorrect"
 
                   return (
                     <button
@@ -333,16 +333,16 @@ export function Connections() {
                       onClick={() => handleWordClick(originalIndex)}
                       disabled={isComplete || isIncorrect}
                       className={cn(
-                        'h-16 sm:h-20 rounded-lg font-medium text-xs sm:text-sm px-2 py-2',
-                        'transition-all duration-200 flex items-center justify-center',
-                        'max-w-full',
+                        "h-16 sm:h-20 rounded-lg font-medium text-xs sm:text-sm px-2 py-2",
+                        "transition-all duration-200 flex items-center justify-center",
+                        "max-w-full",
                         isSelected &&
-                          'bg-primary text-primary-foreground scale-95',
-                        isIncorrect && 'bg-rose-500/20 text-rose-500 scale-95',
+                          "bg-primary text-primary-foreground scale-95",
+                        isIncorrect && "bg-rose-500/20 text-rose-500 scale-95",
                         !isSelected &&
                           !isIncorrect &&
-                          'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-                        'active:scale-90',
+                          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+                        "active:scale-90",
                       )}
                     >
                       <span className="truncate">{wordState.word}</span>
@@ -384,11 +384,11 @@ export function Connections() {
             <div className="text-center mt-4 space-y-3">
               <p
                 className={cn(
-                  'text-lg sm:text-xl font-bold',
-                  mistakes < 4 ? 'text-emerald-500' : 'text-muted-foreground',
+                  "text-lg sm:text-xl font-bold",
+                  mistakes < 4 ? "text-emerald-500" : "text-muted-foreground",
                 )}
               >
-                {mistakes < 4 ? 'Well done!' : 'Game Over'}
+                {mistakes < 4 ? "Well done!" : "Game Over"}
               </p>
 
               {/* Show solution if lost */}
@@ -403,7 +403,7 @@ export function Connections() {
                       <div
                         key={groupIdx}
                         className={cn(
-                          'p-2 sm:p-3 rounded-lg sm:rounded-xl text-center',
+                          "p-2 sm:p-3 rounded-lg sm:rounded-xl text-center",
                           color.bg,
                           color.text,
                         )}
@@ -412,7 +412,7 @@ export function Connections() {
                           {category}
                         </div>
                         <div className="text-[10px] sm:text-xs opacity-90">
-                          {categoryWords.join(', ')}
+                          {categoryWords.join(", ")}
                         </div>
                       </div>
                     )

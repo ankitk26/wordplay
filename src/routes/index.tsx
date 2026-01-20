@@ -1,16 +1,16 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { cn } from '@/lib/utils'
+import { Link, createFileRoute } from "@tanstack/react-router"
+import { cn } from "@/lib/utils"
 
-export const Route = createFileRoute('/')({ component: App })
+export const Route = createFileRoute("/")({ component: App })
 
 // SVG Mini game preview components
 function WordlePreview() {
   const tiles = [
-    { color: '#22c55e', letter: 'W' },
-    { color: '#52525b', letter: 'O' },
-    { color: '#f59e0b', letter: 'R' },
-    { color: '#22c55e', letter: 'D' },
-    { color: '#52525b', letter: 'S' },
+    { color: "#22c55e", letter: "W" },
+    { color: "#52525b", letter: "O" },
+    { color: "#f59e0b", letter: "R" },
+    { color: "#22c55e", letter: "D" },
+    { color: "#52525b", letter: "S" },
   ]
   return (
     <svg width="130" height="32" viewBox="0 0 130 32" fill="none">
@@ -42,7 +42,7 @@ function WordlePreview() {
 }
 
 function SpellingBeePreview() {
-  const outerLetters = ['B', 'C', 'D', 'E', 'F', 'G']
+  const outerLetters = ["B", "C", "D", "E", "F", "G"]
   const centerX = 50
   const centerY = 50
   const radius = 32
@@ -90,22 +90,22 @@ function SpellingBeePreview() {
 
 function ConnectionsPreview() {
   const colors = [
-    '#22c55e',
-    '#3f3f46',
-    '#f59e0b',
-    '#3f3f46',
-    '#3f3f46',
-    '#0ea5e9',
-    '#3f3f46',
-    '#f43f5e',
-    '#f59e0b',
-    '#3f3f46',
-    '#22c55e',
-    '#0ea5e9',
-    '#3f3f46',
-    '#f43f5e',
-    '#3f3f46',
-    '#3f3f46',
+    "#22c55e",
+    "#3f3f46",
+    "#f59e0b",
+    "#3f3f46",
+    "#3f3f46",
+    "#0ea5e9",
+    "#3f3f46",
+    "#f43f5e",
+    "#f59e0b",
+    "#3f3f46",
+    "#22c55e",
+    "#0ea5e9",
+    "#3f3f46",
+    "#f43f5e",
+    "#3f3f46",
+    "#3f3f46",
   ]
   return (
     <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
@@ -123,7 +123,7 @@ function ConnectionsPreview() {
             height={size}
             rx="4"
             fill={color}
-            opacity={color === '#3f3f46' ? 0.5 : 0.85}
+            opacity={color === "#3f3f46" ? 0.5 : 0.85}
           />
         )
       })}
@@ -133,31 +133,31 @@ function ConnectionsPreview() {
 
 const games = [
   {
-    name: 'Wordle',
-    tagline: 'Guess the word',
+    name: "Wordle",
+    tagline: "Guess the word",
     description:
-      'You have 6 tries to guess a 5-letter word. After each guess, the color of the tiles will change to show how close you are.',
-    route: '/wordle',
+      "You have 6 tries to guess a 5-letter word. After each guess, the color of the tiles will change to show how close you are.",
+    route: "/wordle",
     preview: WordlePreview,
-    accent: 'emerald',
+    accent: "emerald",
   },
   {
-    name: 'Spelling Bee',
-    tagline: 'How many words can you make?',
+    name: "Spelling Bee",
+    tagline: "How many words can you make?",
     description:
-      'Create words using letters from the hive. Every word must include the center letter. Letters can be used more than once.',
-    route: '/spelling-bee',
+      "Create words using letters from the hive. Every word must include the center letter. Letters can be used more than once.",
+    route: "/spelling-bee",
     preview: SpellingBeePreview,
-    accent: 'violet',
+    accent: "violet",
   },
   {
-    name: 'Connections',
-    tagline: 'Group the words',
+    name: "Connections",
+    tagline: "Group the words",
     description:
-      'Find groups of four items that share something in common. Select four items and tap submit to check if your guess is correct.',
-    route: '/connections',
+      "Find groups of four items that share something in common. Select four items and tap submit to check if your guess is correct.",
+    route: "/connections",
     preview: ConnectionsPreview,
-    accent: 'sky',
+    accent: "sky",
   },
 ]
 
@@ -197,7 +197,7 @@ function App() {
                 <Link key={game.name} to={game.route} className="block group">
                   <article
                     className={cn(
-                      'relative overflow-hidden rounded-2xl border border-border/50 bg-card/80 backdrop-blur-sm',
+                      "relative overflow-hidden rounded-2xl border border-border/50 bg-card/80 backdrop-blur-sm",
                     )}
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
@@ -206,9 +206,9 @@ function App() {
                       <div className="flex items-center gap-6">
                         <div
                           className={cn(
-                            'shrink-0 w-24 h-24 sm:w-28 sm:h-28',
-                            'p-4 sm:p-6 rounded-xl bg-muted/50',
-                            'flex items-center justify-center',
+                            "shrink-0 w-24 h-24 sm:w-28 sm:h-28",
+                            "p-4 sm:p-6 rounded-xl bg-muted/50",
+                            "flex items-center justify-center",
                           )}
                         >
                           <Preview />
@@ -233,8 +233,8 @@ function App() {
                       <div>
                         <div
                           className={cn(
-                            'inline-flex items-center gap-2 px-6 py-3 rounded-xl',
-                            'bg-primary text-primary-foreground font-medium text-sm',
+                            "inline-flex items-center gap-2 px-6 py-3 rounded-xl",
+                            "bg-primary text-primary-foreground font-medium text-sm",
                           )}
                         >
                           <span>Play</span>
