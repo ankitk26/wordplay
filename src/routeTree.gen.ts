@@ -9,8 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WordleRouteImport } from './routes/wordle'
+import { Route as SpellingBeeRouteImport } from './routes/spelling-bee'
+import { Route as ConnectionsRouteImport } from './routes/connections'
 import { Route as IndexRouteImport } from './routes/index'
 
+const WordleRoute = WordleRouteImport.update({
+  id: '/wordle',
+  path: '/wordle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpellingBeeRoute = SpellingBeeRouteImport.update({
+  id: '/spelling-bee',
+  path: '/spelling-bee',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectionsRoute = ConnectionsRouteImport.update({
+  id: '/connections',
+  path: '/connections',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +37,61 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/connections': typeof ConnectionsRoute
+  '/spelling-bee': typeof SpellingBeeRoute
+  '/wordle': typeof WordleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/connections': typeof ConnectionsRoute
+  '/spelling-bee': typeof SpellingBeeRoute
+  '/wordle': typeof WordleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/connections': typeof ConnectionsRoute
+  '/spelling-bee': typeof SpellingBeeRoute
+  '/wordle': typeof WordleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/connections' | '/spelling-bee' | '/wordle'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/connections' | '/spelling-bee' | '/wordle'
+  id: '__root__' | '/' | '/connections' | '/spelling-bee' | '/wordle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConnectionsRoute: typeof ConnectionsRoute
+  SpellingBeeRoute: typeof SpellingBeeRoute
+  WordleRoute: typeof WordleRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/wordle': {
+      id: '/wordle'
+      path: '/wordle'
+      fullPath: '/wordle'
+      preLoaderRoute: typeof WordleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spelling-bee': {
+      id: '/spelling-bee'
+      path: '/spelling-bee'
+      fullPath: '/spelling-bee'
+      preLoaderRoute: typeof SpellingBeeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connections': {
+      id: '/connections'
+      path: '/connections'
+      fullPath: '/connections'
+      preLoaderRoute: typeof ConnectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConnectionsRoute: ConnectionsRoute,
+  SpellingBeeRoute: SpellingBeeRoute,
+  WordleRoute: WordleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
